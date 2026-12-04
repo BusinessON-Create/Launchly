@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Launchly","url":"https://launchly.shopencargo.com/","telephone":"+50581481862","areaServed":["Nicaragua","United States","Spain"],"logo":"https://launchly.shopencargo.com/img/icon-512.png","description":"Diseño web, tiendas en línea, sistemas de reservas, Google Business y SEO."}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Launchly","url":"https://launchly.shopencargo.com/","areaServed":["Nicaragua","United States","Spain"],"logo":"https://launchly.shopencargo.com/img/icon-512.png","description":"Diseño web, tiendas en línea, sistemas de reservas, Google Business y SEO."}
 </script>
 <style>
 :root{--paper:#F7F8FC;--ink:#0B1030;--blue:#3B3BF5;--mint:#12B76A;--sand:#E8EAF4;--mute:#555B78;--line:#D5D9EA;--card:#fff}
@@ -284,12 +284,62 @@ ol.proc p{color:var(--mute);font-size:15px}
 .contact{max-width:none}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ===== polish: servicios, trabajos, paquetes ===== */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(59,59,245,.38)}70%,100%{box-shadow:0 0 0 16px rgba(59,59,245,0)}}
+.rv-on .rv:not(.in){opacity:0}
+.rv.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
+/* servicios */
+.sc2{position:relative;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 7%,var(--card)),var(--card) 48%)}
+.sc2>*{position:relative}
+.sc2::before{content:"";position:absolute;top:-70px;right:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--blue) 30%,transparent),transparent);opacity:.65;transition:transform .5s,opacity .3s;pointer-events:none}
+.sc2:hover::before{transform:scale(1.45);opacity:1}
+.sc2 .ic{transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.sc2:hover .ic{transform:translateY(-3px) rotate(-7deg) scale(1.08)}
+.sc2 .pr{display:inline-block;background:color-mix(in srgb,var(--blue) 11%,transparent);padding:5px 13px;border-radius:99px;font-size:16px}
+/* trabajos */
+.proj:not(.soon) .shot::before{content:"";position:absolute;top:22px;left:22px;width:8px;height:8px;border-radius:50%;background:#12B76A;z-index:3;animation:live 1.8s infinite}
+.proj:not(.soon) .shot::after{position:absolute;top:12px;left:12px;z-index:2;background:rgba(11,16,48,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:600 12.5px/1.2 'DM Sans',sans-serif;padding:6px 13px 6px 26px;border-radius:99px}
+[lang=es] .proj:not(.soon) .shot::after{content:"En línea"}
+[lang=en] .proj:not(.soon) .shot::after{content:"Live"}
+.proj:not(.soon) .info h3::after{content:"\2197";display:inline-block;margin-left:8px;color:var(--blue);transition:transform .2s}
+.proj:hover .info h3::after{transform:translate(3px,-3px)}
+/* paquetes */
+.plan{position:relative}
+.plan.hot::before{content:"";position:absolute;left:12px;right:12px;top:-2px;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--blue),var(--mint))}
+.plan.hot{background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 9%,var(--card)),var(--card) 42%)}
+.plan.hot::after{content:"";position:absolute;inset:-2px;border-radius:18px;pointer-events:none;animation:ring 3s ease-out infinite}
+@media(min-width:861px){.plan.hot{transform:translateY(-10px)}.plan.hot:hover{transform:translateY(-14px)}}
+.plan .p{align-self:flex-start;width:fit-content;max-width:100%;background:color-mix(in srgb,var(--blue) 11%,transparent);padding:6px 14px;border-radius:99px;font-size:15.5px}
+.plan ul{list-style:none;padding-left:0}
+.plan li{position:relative;padding-left:30px}
+.plan li::before{content:"";position:absolute;left:0;top:.28em;width:19px;height:19px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312B76A' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat,color-mix(in srgb,#12B76A 16%,transparent)}
+
+/* tarjeta de confirmación */
+@keyframes okin{from{opacity:0;transform:translateY(18px) scale(.94)}}
+@keyframes okpop{from{transform:scale(.4);opacity:0}}
+@keyframes okdraw{from{stroke-dashoffset:48}}
+@keyframes okring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.ok{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(5,8,28,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ok[hidden]{display:none}
+.okc{width:100%;max-width:420px;text-align:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:32px 30px 30px;box-shadow:0 40px 90px -30px rgba(0,0,0,.65);animation:okin .5s cubic-bezier(.2,.9,.3,1.2)}
+.okl{height:30px;width:auto;display:inline-block}
+.okc>b{font:800 22px 'Bricolage Grotesque',sans-serif}
+.okchk{position:relative;width:84px;height:84px;margin:24px auto 20px;border-radius:50%;background:#12B76A;display:grid;place-items:center;box-shadow:0 16px 32px -10px rgba(18,183,106,.7);animation:okpop .55s .1s cubic-bezier(.2,.9,.3,1.4) backwards}
+.okchk::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #12B76A;opacity:0;animation:okring 1.2s .5s ease-out}
+.okchk svg{width:46px;height:46px}
+.okchk path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;animation:okdraw .5s .45s ease-out backwards}
+.okc h3{font-size:26px;margin-bottom:10px}
+.okc p{color:var(--mute);font-size:16px;margin-bottom:24px;line-height:1.55}
+.okc .btn{width:100%}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
 <a class="logo" href="#top" aria-label="Launchly"><picture><source media="(prefers-color-scheme:dark)" srcset="img/logo-dark.png"><img src="img/logo.png" alt="Launchly" height="34"></picture></a>
-<div class="links"><a href="#servicios"><span class="es">Servicios</span><span class="en">Services</span></a><a href="#plantillas"><span class="es">Plantillas</span><span class="en">Templates</span></a><a href="#trabajos"><span class="es">Trabajos</span><span class="en">Work</span></a><a href="#paquetes"><span class="es">Paquetes</span><span class="en">Packages</span></a><a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a></div>
+<div class="links"><a href="#servicios"><span class="es">Servicios</span><span class="en">Services</span></a><a href="#trabajos"><span class="es">Trabajos</span><span class="en">Work</span></a><a href="#plantillas"><span class="es">Plantillas</span><span class="en">Templates</span></a><a href="#paquetes"><span class="es">Paquetes</span><span class="en">Packages</span></a><a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a></div>
 <button class="lang" id="lang" aria-label="Cambiar idioma / Change language">EN</button>
 <a class="btn sm" href="#contacto"><span class="es">Cotizar</span><span class="en">Get a quote</span></a>
 </nav></div></header>
@@ -324,7 +374,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div class="car"><div class="track" id="trk" tabindex="0" role="region" aria-label="Servicios / Services"><div class="sc2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div><h3><span class="es">Sitios web</span><span class="en">Websites</span></h3><p><span class="es">Rápidos, adaptados al celular y con tu dominio propio.</span><span class="en">Fast, mobile-ready and on your own domain.</span></p><div class="ft"><strong class="pr"><span class="es">desde $250</span><span class="en">from $250</span></strong><a href="#contacto" data-svc="Sitio web"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></div><div class="sc2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h10M4 18h6"/></svg></div><h3>Landing pages</h3><p><span class="es">Una página enfocada en conseguir mensajes, llamadas o ventas.</span><span class="en">One focused page built to get messages, calls or sales.</span></p><div class="ft"><strong class="pr"><span class="es">desde $120</span><span class="en">from $120</span></strong><a href="#contacto" data-svc="Landing page"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></div><div class="sc2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></svg></div><h3><span class="es">Tiendas en línea</span><span class="en">Online stores</span></h3><p><span class="es">Catálogo con carrito y pedido directo a tu WhatsApp. Pasarela de pago si tu negocio ya cuenta con una.</span><span class="en">Catalog with cart and direct ordering to your WhatsApp. Payment gateway if your business already has one.</span></p><div class="ft"><strong class="pr"><span class="es">desde $350</span><span class="en">from $350</span></strong><a href="#contacto" data-svc="Tienda en línea"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></div><div class="sc2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><h3><span class="es">Reservaciones</span><span class="en">Bookings</span></h3><p><span class="es">Tus clientes reservan solos, tú recibes el aviso.</span><span class="en">Customers book on their own, you get notified.</span></p><div class="ft"><strong class="pr"><span class="es">desde $300</span><span class="en">from $300</span></strong><a href="#contacto" data-svc="Reservaciones"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></div><div class="sc2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Google Business</h3><p><span class="es">Tu negocio en Google Maps, con fotos, horarios y reseñas.</span><span class="en">Your business on Google Maps with photos, hours and reviews.</span></p><div class="ft"><strong class="pr"><span class="es">desde $60</span><span class="en">from $60</span></strong><a href="#contacto" data-svc="Google Business"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></div><div class="sc2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M7.5 11.5l2-2 1.5 1.5 2.5-3"/></svg></div><h3>SEO</h3><p><span class="es">Indexación, velocidad y contenido para que te encuentren.</span><span class="en">Indexing, speed and content so people find you.</span></p><div class="ft"><strong class="pr"><span class="es">desde $90</span><span class="en">from $90</span></strong><a href="#contacto" data-svc="SEO"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></div><div class="sc2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg></div><h3><span class="es">Plataformas a la medida</span><span class="en">Custom platforms</span></h3><p><span class="es">Cursos, paneles de administración y sistemas internos.</span><span class="en">Courses, admin panels and internal systems.</span></p><div class="ft"><strong class="pr"><span class="es">desde $600</span><span class="en">from $600</span></strong><a href="#contacto" data-svc="Plataforma a la medida"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></div><div class="sc2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v1M14 21h2M19 18v3h2"/></svg></div><h3><span class="es">Menús y catálogos QR</span><span class="en">QR menus and catalogs</span></h3><p><span class="es">Para restaurantes y tiendas, listos en pocos días.</span><span class="en">For restaurants and shops, ready in days.</span></p><div class="ft"><strong class="pr"><span class="es">desde $50</span><span class="en">from $50</span></strong><a href="#contacto" data-svc="Menú o catálogo QR"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></div><div class="sc2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3><span class="es">Mantenimiento</span><span class="en">Maintenance</span></h3><p><span class="es">Cambios, respaldos y soporte mensual.</span><span class="en">Updates, backups and monthly support.</span></p><div class="ft"><strong class="pr"><span class="es">desde $25/mes</span><span class="en">from $25/mo</span></strong><a href="#contacto" data-svc="Mantenimiento"><span class="es">Cotizar</span><span class="en">Get a quote</span></a></div></div></div><div class="ctl"><button class="arr" id="pv" aria-label="Anterior / Previous">&#8592;</button><div class="prog"><i></i></div><button class="arr" id="nx" aria-label="Siguiente / Next">&#8594;</button></div></div>
 </div></section>
 
-<section id="vista"><div class="wrap">
+<section id="vista" style="background:var(--sand)"><div class="wrap">
 <h2><span class="es">Así se ve tu negocio en línea</span><span class="en">This is how your business looks online</span></h2>
 <p class="lead"><span class="es">Cada servicio se traduce en algo que tus clientes usan: piden, reservan, te encuentran y te escriben.</span><span class="en">Every service turns into something your customers use: they order, book, find you and message you.</span></p>
 <div class="mk">
@@ -342,7 +392,27 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <section id="antes"><div class="wrap"><h2><span class="es">De esperar clientes a recibirlos</span><span class="en">From waiting for customers to receiving them</span></h2><p class="lead"><span class="es">Un negocio con presencia en línea puede recibir pedidos, reservas y mensajes todos los días.</span><span class="en">A business with an online presence can receive orders, bookings and messages every day.</span></p><figure class="fig" style="margin-top:36px"><img src="img/anuncio-antes-despues.png" alt="Antes y después de un negocio con presencia en línea" loading="lazy" onerror="this.closest('section').remove()"></figure></div></section>
 
-<section id="plantillas" style="background:var(--sand)"><div class="wrap">
+<section id="trabajos" style="background:var(--sand)"><div class="wrap">
+<h2><span class="es">Proyectos publicados y funcionando</span><span class="en">Live projects, running today</span></h2>
+<p class="lead"><span class="es">Todo lo que ves aquí está en línea. Haz clic y compruébalo.</span><span class="en">Everything here is live. Click and see for yourself.</span></p>
+<div class="work">
+<a class="proj" href="https://app.nicaenglishclub.com" target="_blank" rel="noopener" style="--c1:#1D4ED8;--c2:#0EA5E9">
+<div class="shot">Nica English Club<img src="img/nica-app.jpg" alt="Captura de la plataforma Nica English Club" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://app.nicaenglishclub.com')+'?w=1200&h=750'}else{this.remove()}"></div>
+<div class="info"><h3><span class="es">Plataforma de inglés</span><span class="en">English learning platform</span></h3><p><span class="es">App con acceso para estudiantes, lecciones y seguimiento de progreso.</span><span class="en">Student app with lessons and progress tracking.</span></p><div class="tags"><span>Web app</span><span><span class="es">Estudiantes</span><span class="en">Students</span></span><span>app.nicaenglishclub.com</span></div></div></a>
+<a class="proj" href="https://nicaenglishclub.com" target="_blank" rel="noopener" style="--c1:#0F766E;--c2:#22C55E">
+<div class="shot">nicaenglishclub.com<img src="img/nica-web.jpg" alt="Captura del sitio Nica English Club" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://nicaenglishclub.com')+'?w=1200&h=750'}else{this.remove()}"></div>
+<div class="info"><h3><span class="es">Sitio web de academia</span><span class="en">Academy website</span></h3><p><span class="es">Página de presentación con programas, información y contacto directo.</span><span class="en">Presentation site with programs, info and direct contact.</span></p><div class="tags"><span>Landing</span><span>SEO</span><span>WhatsApp</span></div></div></a>
+<a class="proj" href="https://shopencargo.com" target="_blank" rel="noopener" style="--c1:#B45309;--c2:#F59E0B">
+<div class="shot">Shop Encargo<img src="img/shopencargo.jpg" alt="Captura de la tienda Shop Encargo" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://shopencargo.com')+'?w=1200&h=750'}else{this.remove()}"></div>
+<div class="info"><h3><span class="es">Tienda en línea</span><span class="en">Online store</span></h3><p><span class="es">Catálogo con pedidos directos por WhatsApp.</span><span class="en">Catalog with direct ordering via WhatsApp.</span></p><div class="tags"><span><span class="es">Tienda</span><span class="en">Store</span></span><span>WhatsApp</span><span>shopencargo.com</span></div></div></a>
+<!-- COPIA ESTE BLOQUE PARA AGREGAR MÁS PROYECTOS -->
+<div class="proj soon">
+<div class="shot"><span class="es">Tu proyecto aquí</span><span class="en">Your project here</span></div>
+<div class="info"><h3><span class="es">Próximo caso</span><span class="en">Next case</span></h3><p><span class="es">Agenda tu cotización y sé el siguiente en publicarse.</span><span class="en">Book a quote and be the next one to launch.</span></p><div class="tags"><span><a href="#contacto" style="text-decoration:none"><span class="es">Empezar</span><span class="en">Start</span></a></span></div></div></div>
+</div>
+</div></section>
+
+<section id="plantillas"><div class="wrap">
 <h2><span class="es">Así quedaría tu tipo de negocio</span><span class="en">How your type of business would look</span></h2>
 <p class="lead"><span class="es">Elige tu industria y mira un ejemplo. Cada plantilla se adapta a tu marca.</span><span class="en">Pick your industry and see an example. Every template adapts to your brand.</span></p>
 <div class="ban"><img src="img/anuncio-laptop.png" alt="Sitio web de ejemplo en laptop y celular" loading="lazy" onerror="this.parentNode.remove()"></div>
@@ -379,27 +449,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <p class="note"><span class="es">Plantilla de ejemplo con negocio ficticio. Se adapta a tu marca, colores y contenido.</span><span class="en">Example template with a fictional business. Adapted to your brand, colors and content.</span> <a href="#contacto" data-svc="Reservaciones" style="color:var(--blue);font-weight:700"><span class="es">Quiero algo así</span><span class="en">I want something like this</span></a></p></div>
 </div></section>
 
-<section id="trabajos" style="background:var(--sand)"><div class="wrap">
-<h2><span class="es">Proyectos publicados y funcionando</span><span class="en">Live projects, running today</span></h2>
-<p class="lead"><span class="es">Todo lo que ves aquí está en línea. Haz clic y compruébalo.</span><span class="en">Everything here is live. Click and see for yourself.</span></p>
-<div class="work">
-<a class="proj" href="https://app.nicaenglishclub.com" target="_blank" rel="noopener" style="--c1:#1D4ED8;--c2:#0EA5E9">
-<div class="shot">Nica English Club<img src="img/nica-app.jpg" alt="Captura de la plataforma Nica English Club" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://app.nicaenglishclub.com')+'?w=1200&h=750'}else{this.remove()}"></div>
-<div class="info"><h3><span class="es">Plataforma de inglés</span><span class="en">English learning platform</span></h3><p><span class="es">App con acceso para estudiantes, lecciones y seguimiento de progreso.</span><span class="en">Student app with lessons and progress tracking.</span></p><div class="tags"><span>Web app</span><span><span class="es">Estudiantes</span><span class="en">Students</span></span><span>app.nicaenglishclub.com</span></div></div></a>
-<a class="proj" href="https://nicaenglishclub.com" target="_blank" rel="noopener" style="--c1:#0F766E;--c2:#22C55E">
-<div class="shot">nicaenglishclub.com<img src="img/nica-web.jpg" alt="Captura del sitio Nica English Club" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://nicaenglishclub.com')+'?w=1200&h=750'}else{this.remove()}"></div>
-<div class="info"><h3><span class="es">Sitio web de academia</span><span class="en">Academy website</span></h3><p><span class="es">Página de presentación con programas, información y contacto directo.</span><span class="en">Presentation site with programs, info and direct contact.</span></p><div class="tags"><span>Landing</span><span>SEO</span><span>WhatsApp</span></div></div></a>
-<a class="proj" href="https://shopencargo.com" target="_blank" rel="noopener" style="--c1:#B45309;--c2:#F59E0B">
-<div class="shot">Shop Encargo<img src="img/shopencargo.jpg" alt="Captura de la tienda Shop Encargo" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://shopencargo.com')+'?w=1200&h=750'}else{this.remove()}"></div>
-<div class="info"><h3><span class="es">Tienda en línea</span><span class="en">Online store</span></h3><p><span class="es">Catálogo con pedidos directos por WhatsApp.</span><span class="en">Catalog with direct ordering via WhatsApp.</span></p><div class="tags"><span><span class="es">Tienda</span><span class="en">Store</span></span><span>WhatsApp</span><span>shopencargo.com</span></div></div></a>
-<!-- COPIA ESTE BLOQUE PARA AGREGAR MÁS PROYECTOS -->
-<div class="proj soon">
-<div class="shot"><span class="es">Tu proyecto aquí</span><span class="en">Your project here</span></div>
-<div class="info"><h3><span class="es">Próximo caso</span><span class="en">Next case</span></h3><p><span class="es">Agenda tu cotización y sé el siguiente en publicarse.</span><span class="en">Book a quote and be the next one to launch.</span></p><div class="tags"><span><a href="#contacto" style="text-decoration:none"><span class="es">Empezar</span><span class="en">Start</span></a></span></div></div></div>
-</div>
-</div></section>
-
-<section id="paquetes"><div class="wrap">
+<section id="paquetes" style="background:var(--sand)"><div class="wrap">
 <h2><span class="es">Paquetes con alcance claro</span><span class="en">Packages with a clear scope</span></h2>
 <p class="lead"><span class="es">Cada negocio es distinto: te damos precio cerrado después de una llamada corta.</span><span class="en">Every business is different: you get a fixed price after a short call.</span></p>
 <div class="pk">
@@ -410,7 +460,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <p class="fine"><span class="es">Pasarelas de pago disponibles cuando tu negocio ya tiene una cuenta habilitada (por ejemplo PayPal o Stripe).</span><span class="en">Payment gateways available when your business already has an enabled account (e.g. PayPal or Stripe).</span></p>
 </div></section>
 
-<section style="background:var(--sand)"><div class="wrap">
+<section><div class="wrap">
 <h2><span class="es">Cómo trabajamos</span><span class="en">How we work</span></h2>
 <ol class="proc">
 <li><h3><span class="es">Conversamos</span><span class="en">We talk</span></h3><p><span class="es">Entendemos tu negocio y qué quieres lograr.</span><span class="en">We learn your business and your goal.</span></p></li>
@@ -420,11 +470,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </ol>
 </div></section>
 
-<section id="faq"><div class="wrap"><h2><span class="es">Preguntas frecuentes</span><span class="en">Frequently asked questions</span></h2><div class="faq"><details><summary><span class="es">¿Cuánto tarda mi proyecto?</span><span class="en">How long does my project take?</span></summary><p><span class="es">Una landing page suele estar lista en pocos días. Un sitio completo, una tienda o un sistema de reservas toma de 2 a 4 semanas, según el contenido.</span><span class="en">A landing page is usually ready in a few days. A full site, store or booking system takes 2 to 4 weeks, depending on content.</span></p></details><details><summary><span class="es">¿El sitio queda a mi nombre?</span><span class="en">Will the site be in my name?</span></summary><p><span class="es">Sí. El dominio y los accesos son tuyos. Si algún día quieres cambiar de proveedor, te llevas todo.</span><span class="en">Yes. The domain and access are yours. If you ever want to switch providers, you take everything with you.</span></p></details><details><summary><span class="es">¿Puedo recibir pagos en línea?</span><span class="en">Can I accept online payments?</span></summary><p><span class="es">Si tu negocio ya tiene una cuenta habilitada (PayPal, Stripe u otra), la conectamos. Si no, tus clientes pueden pedir directo por WhatsApp.</span><span class="en">If your business already has an enabled account (PayPal, Stripe or other), we connect it. If not, customers can order directly on WhatsApp.</span></p></details><details><summary><span class="es">¿Trabajan con negocios fuera de Nicaragua?</span><span class="en">Do you work with businesses outside Nicaragua?</span></summary><p><span class="es">Sí. Trabajamos con clientes en Nicaragua, Estados Unidos y España. Todo se coordina en línea.</span><span class="en">Yes. We work with clients in Nicaragua, the United States and Spain. Everything is coordinated online.</span></p></details><details><summary><span class="es">¿Qué pasa después de publicar?</span><span class="en">What happens after launch?</span></summary><p><span class="es">Te entregamos todo funcionando y te explicamos cómo usarlo. Si necesitas cambios, ofrecemos mantenimiento mensual.</span><span class="en">We hand over everything working and show you how to use it. If you need changes, we offer monthly maintenance.</span></p></details></div></div></section>
+<section id="faq" style="background:var(--sand)"><div class="wrap"><h2><span class="es">Preguntas frecuentes</span><span class="en">Frequently asked questions</span></h2><div class="faq"><details><summary><span class="es">¿Cuánto tarda mi proyecto?</span><span class="en">How long does my project take?</span></summary><p><span class="es">Una landing page suele estar lista en pocos días. Un sitio completo, una tienda o un sistema de reservas toma de 2 a 4 semanas, según el contenido.</span><span class="en">A landing page is usually ready in a few days. A full site, store or booking system takes 2 to 4 weeks, depending on content.</span></p></details><details><summary><span class="es">¿El sitio queda a mi nombre?</span><span class="en">Will the site be in my name?</span></summary><p><span class="es">Sí. El dominio y los accesos son tuyos. Si algún día quieres cambiar de proveedor, te llevas todo.</span><span class="en">Yes. The domain and access are yours. If you ever want to switch providers, you take everything with you.</span></p></details><details><summary><span class="es">¿Puedo recibir pagos en línea?</span><span class="en">Can I accept online payments?</span></summary><p><span class="es">Si tu negocio ya tiene una cuenta habilitada (PayPal, Stripe u otra), la conectamos. Si no, tus clientes pueden pedir directo por WhatsApp.</span><span class="en">If your business already has an enabled account (PayPal, Stripe or other), we connect it. If not, customers can order directly on WhatsApp.</span></p></details><details><summary><span class="es">¿Trabajan con negocios fuera de Nicaragua?</span><span class="en">Do you work with businesses outside Nicaragua?</span></summary><p><span class="es">Sí. Trabajamos con clientes en Nicaragua, Estados Unidos y España. Todo se coordina en línea.</span><span class="en">Yes. We work with clients in Nicaragua, the United States and Spain. Everything is coordinated online.</span></p></details><details><summary><span class="es">¿Qué pasa después de publicar?</span><span class="en">What happens after launch?</span></summary><p><span class="es">Te entregamos todo funcionando y te explicamos cómo usarlo. Si necesitas cambios, ofrecemos mantenimiento mensual.</span><span class="en">We hand over everything working and show you how to use it. If you need changes, we offer monthly maintenance.</span></p></details></div></div></section>
 
 <section id="contacto"><div class="wrap"><div class="contact">
 <h2><span class="es">Cuéntanos de tu negocio</span><span class="en">Tell us about your business</span></h2>
-<p class="lead"><span class="es">Llena el formulario y te llevamos a WhatsApp para continuar la conversación.</span><span class="en">Fill in the form and we take you to WhatsApp to continue the conversation.</span></p>
+<p class="lead"><span class="es">Llena el formulario y te contactamos pronto para hablar de tu proyecto.</span><span class="en">Fill in the form and we will get in touch soon to talk about your project.</span></p>
 <form id="f" novalidate>
 <div class="fs"><span class="es">Tus datos</span><span class="en">Your details</span></div>
 <input name="n" required placeholder="Nombre completo / Full name *" aria-label="Nombre / Name">
@@ -445,16 +495,23 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <textarea name="m" placeholder="Cuéntanos tu idea / Tell us your idea"></textarea>
 <label class="consent"><input type="checkbox" name="ok" value="Sí"> <span><span class="es">Acepto que Launchly use mis datos solo para contactarme sobre mi proyecto.</span><span class="en">I agree that Launchly uses my details only to contact me about my project.</span></span></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn" type="submit"><span class="es">Enviar y continuar en WhatsApp</span><span class="en">Send and continue on WhatsApp</span></button>
+<button class="btn" type="submit"><span class="es">Enviar solicitud</span><span class="en">Send request</span></button>
 <div class="st" id="st" role="status"></div>
 </form>
 </div></div></section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="y"></span> Launchly</span><span><a href="https://wa.me/50581481862" style="text-decoration:none">WhatsApp 8148 1862</a> · launchly.shopencargo.com</span></div></footer>
+
+<div class="ok" id="ok" role="dialog" aria-modal="true" aria-labelledby="okt" hidden><div class="okc">
+<picture><source media="(prefers-color-scheme:dark)" srcset="img/logo-dark.png"><img class="okl" src="img/logo.png" alt="Launchly" height="30" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'Launchly'}))"></picture>
+<div class="okchk"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M14 27l8.5 8.5L38 18"/></svg></div>
+<h3 id="okt"><span class="es">¡Listo! Recibimos tu solicitud</span><span class="en">Done! We got your request</span></h3>
+<p><span class="es">Gracias, <span class="okn"></span>. Muy pronto estaremos en contacto contigo para hablar de tu proyecto.</span><span class="en">Thanks, <span class="okn"></span>. We will be in touch very soon to talk about your project.</span></p>
+<button class="btn" type="button" id="okb"><span class="es">Entendido</span><span class="en">Got it</span></button>
+</div></div>
+<footer><div class="wrap"><span>© <span id="y"></span> Launchly</span><span>launchly.shopencargo.com</span></div></footer>
 
 <script>
-var WA="50581481862";
 var SHEET="https://script.google.com/macros/s/AKfycbyVL0EAqoChy0CqKx4wNotgS_HiS9BidQS_AU40XmnY4pwiQyq5t4Hy2CxmRuPipNwJ/exec";
 var h=document.documentElement,b=document.getElementById("lang");
 function setL(l){h.lang=l;b.textContent=l==="es"?"EN":"ES";try{localStorage.setItem("l",l)}catch(e){}}
@@ -476,14 +533,27 @@ if(!d.get("n")||!d.get("p")||!d.get("c")){st.textContent=es?"Completa nombre, Wh
 if(!sv.length){st.textContent=es?"Marca al menos un servicio.":"Select at least one service.";return}
 if(!d.get("ok")){st.textContent=es?"Acepta el uso de tus datos para continuar.":"Please accept the data use to continue.";return}
 var btn=f.querySelector("button");btn.disabled=true;
-st.textContent=es?"Guardando tu solicitud...":"Saving your request...";
-var t="Hola Launchly, soy "+d.get("n")+(d.get("b")?" de "+d.get("b"):"")+" ("+(d.get("ci")?d.get("ci")+", ":"")+d.get("c")+"). Me interesa: "+sv.join(", ")+"."+(d.get("pr")?" Presupuesto: "+d.get("pr")+".":"")+(d.get("tm")?" Plazo: "+d.get("tm")+".":"")+(d.get("m")?" "+d.get("m"):"");
-var wa="https://wa.me/"+WA+"?text="+encodeURIComponent(t);
-var done=false;function go(){if(done)return;done=true;location.href=wa}
-if(SHEET.indexOf("http")!==0){go();return}
+st.textContent=es?"Enviando tu solicitud...":"Sending your request...";
+var ac=null;try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){ac=new AC();if(ac.resume)ac.resume()}}catch(x){}
 var q=new URLSearchParams(d);q.delete("website");q.delete("s");q.set("s",sv.join(", "));q.set("lang",h.lang);q.set("page",location.href);
-setTimeout(go,4000);
-fetch(SHEET,{method:"POST",mode:"no-cors",body:q}).catch(function(){}).then(go)};
+var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},15000);
+fetch(SHEET,{method:"POST",mode:"no-cors",body:q,signal:ctl?ctl.signal:undefined}).then(function(){
+clearTimeout(tm);btn.disabled=false;st.textContent="";var nm=String(d.get("n")||"").trim().split(/\s+/)[0];f.reset();showOk(nm,ac)
+}).catch(function(){clearTimeout(tm);btn.disabled=false;st.textContent=es?"No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.":"Could not send. Check your connection and try again."})};
+var ok=document.getElementById("ok"),okb=document.getElementById("okb"),lastF=null;
+function ding(ac){if(!ac)return;try{if(ac.resume)ac.resume();var t=ac.currentTime;[[880,0],[1318.5,.13]].forEach(function(n){var o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=n[0];g.gain.setValueAtTime(.0001,t+n[1]);g.gain.exponentialRampToValueAtTime(.2,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]+1.1);o.connect(g);g.connect(ac.destination);o.start(t+n[1]);o.stop(t+n[1]+1.2)})}catch(x){}}
+function showOk(nm,ac){document.querySelectorAll(".okn").forEach(function(x){x.textContent=nm});lastF=document.activeElement;ok.hidden=false;document.body.style.overflow="hidden";okb.focus();ding(ac)}
+function hideOk(){ok.hidden=true;document.body.style.overflow="";if(lastF&&lastF.focus)lastF.focus()}
+okb.onclick=hideOk;ok.addEventListener("click",function(e){if(e.target===ok)hideOk()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ok.hidden)hideOk()});
+</script>
+<script>
+(function(){if(!("IntersectionObserver" in window))return;
+document.documentElement.classList.add("rv-on");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+Array.prototype.forEach.call(e.target.children,function(c,i){c.style.setProperty("--d",Math.min(i,5)*0.09+"s");c.classList.add("in")})})},{threshold:.12});
+[".track",".work",".pk"].forEach(function(q){var g=document.querySelector(q);if(!g)return;
+Array.prototype.forEach.call(g.children,function(c){c.classList.add("rv")});io.observe(g)})})();
 </script>
 </body>
 </html>
