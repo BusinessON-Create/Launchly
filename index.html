@@ -712,6 +712,7 @@ pv.onclick=function(){t.scrollBy({left:-step()})};nx.onclick=function(){t.scroll
 t.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd()})();
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});document.querySelectorAll(".tp").forEach(function(x){x.classList.toggle("on",x.dataset.p===b.dataset.t)})}});
 document.querySelectorAll("[data-svc]").forEach(function(a){a.addEventListener("click",function(){var c=document.querySelector('input[name=s][value="'+a.dataset.svc+'"]');if(c)c.checked=true})});
+function sendSheet(q){return new Promise(function(res){var n="gs"+Date.now(),fr=document.createElement("iframe"),fm=document.createElement("form");fr.name=n;fr.style.display="none";fr.setAttribute("aria-hidden","true");fr.tabIndex=-1;fm.method="GET";fm.action=SHEET;fm.target=n;fm.style.display="none";q.forEach(function(v,k){var i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;fm.appendChild(i)});document.body.appendChild(fr);document.body.appendChild(fm);fm.submit();setTimeout(res,1200);setTimeout(function(){try{fr.remove();fm.remove()}catch(x){}},12000)})}
 var f=document.getElementById("f"),st=document.getElementById("st");
 f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);if(d.get("website"))return;
 var es=h.lang==="es",sv=d.getAll("s");
@@ -723,7 +724,7 @@ st.textContent=es?"Enviando tu solicitud...":"Sending your request...";
 var ac=null;try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){ac=new AC();if(ac.resume)ac.resume()}}catch(x){}
 var q=new URLSearchParams(d);q.delete("website");q.delete("s");q.set("s",sv.join(", "));q.set("lang",h.lang);q.set("page",location.href);
 var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},15000);
-q.set("m",String(q.get("m")||"").slice(0,700));q.set("page",String(location.href).slice(0,150));q.set("_t",Date.now());fetch(SHEET+"?"+q.toString(),{method:"GET",mode:"no-cors",cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(){
+q.set("m",String(q.get("m")||"").slice(0,700));q.set("page",String(location.href).slice(0,150));q.set("_t",Date.now());sendSheet(q).then(function(){
 clearTimeout(tm);btn.disabled=false;st.textContent="";var nm=String(d.get("n")||"").trim().split(/\s+/)[0];f.reset();showOk(nm,ac)
 }).catch(function(){clearTimeout(tm);btn.disabled=false;st.textContent=es?"No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.":"Could not send. Check your connection and try again."})};
 var ok=document.getElementById("ok"),okb=document.getElementById("okb"),lastF=null;
