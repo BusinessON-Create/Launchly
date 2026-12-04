@@ -354,6 +354,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
 @media(max-width:860px){.tri{grid-template-columns:1fr}}
 .tri .fig img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+.tri{grid-template-columns:repeat(2,1fr)}@media(max-width:700px){.tri{grid-template-columns:1fr}}
+.fig{transition:transform .3s,box-shadow .3s}.fig:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(11,16,48,.35)}
+.shot img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.proj:hover .shot img{transform:scale(1.04)}
+.proj{transition:transform .25s,box-shadow .25s}.proj:hover{box-shadow:0 22px 44px -20px rgba(11,16,48,.4)}
 </style>
 </head>
 <body>
@@ -416,20 +420,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <p class="lead"><span class="es">Todo lo que ves aquí está en línea. Haz clic y compruébalo.</span><span class="en">Everything here is live. Click and see for yourself.</span></p>
 <div class="work">
 <a class="proj" href="https://app.nicaenglishclub.com" target="_blank" rel="noopener" style="--c1:#1D4ED8;--c2:#0EA5E9">
-<div class="shot">Nica English Club<img src="img/nica-app.jpg" alt="Captura de la plataforma Nica English Club" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://app.nicaenglishclub.com')+'?w=1200&h=750'}else{this.remove()}"></div>
+<div class="shot">Nica English Club<img src="img/nica-app.webp" alt="Captura de la plataforma Nica English Club" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://app.nicaenglishclub.com')+'?w=1200&h=750'}else{this.remove()}"></div>
 <div class="info"><h3><span class="es">Plataforma de inglés</span><span class="en">English learning platform</span></h3><p><span class="es">App con acceso para estudiantes, lecciones y seguimiento de progreso.</span><span class="en">Student app with lessons and progress tracking.</span></p><div class="tags"><span>Web app</span><span><span class="es">Estudiantes</span><span class="en">Students</span></span><span>app.nicaenglishclub.com</span></div></div></a>
 <a class="proj" href="https://nicaenglishclub.com" target="_blank" rel="noopener" style="--c1:#0F766E;--c2:#22C55E">
-<div class="shot">nicaenglishclub.com<img src="img/nica-web.jpg" alt="Captura del sitio Nica English Club" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://nicaenglishclub.com')+'?w=1200&h=750'}else{this.remove()}"></div>
+<div class="shot">nicaenglishclub.com<img src="img/nica-web.webp" alt="Captura del sitio Nica English Club" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://nicaenglishclub.com')+'?w=1200&h=750'}else{this.remove()}"></div>
 <div class="info"><h3><span class="es">Sitio web de academia</span><span class="en">Academy website</span></h3><p><span class="es">Página de presentación con programas, información y contacto directo.</span><span class="en">Presentation site with programs, info and direct contact.</span></p><div class="tags"><span>Landing</span><span>SEO</span><span>WhatsApp</span></div></div></a>
 <a class="proj" href="https://shopencargo.com" target="_blank" rel="noopener" style="--c1:#B45309;--c2:#F59E0B">
-<div class="shot">Shop Encargo<img src="img/shopencargo.jpg" alt="Captura de la tienda Shop Encargo" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://shopencargo.com')+'?w=1200&h=750'}else{this.remove()}"></div>
+<div class="shot">Shop Encargo<img src="img/shopencargo.webp" alt="Captura de la tienda Shop Encargo" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://shopencargo.com')+'?w=1200&h=750'}else{this.remove()}"></div>
 <div class="info"><h3><span class="es">Tienda en línea</span><span class="en">Online store</span></h3><p><span class="es">Catálogo con pedidos directos por WhatsApp.</span><span class="en">Catalog with direct ordering via WhatsApp.</span></p><div class="tags"><span><span class="es">Tienda</span><span class="en">Store</span></span><span>WhatsApp</span><span>shopencargo.com</span></div></div></a>
 <!-- COPIA ESTE BLOQUE PARA AGREGAR MÁS PROYECTOS -->
 <div class="proj soon">
 <div class="shot"><span class="es">Tu proyecto aquí</span><span class="en">Your project here</span></div>
 <div class="info"><h3><span class="es">Próximo caso</span><span class="en">Next case</span></h3><p><span class="es">Agenda tu cotización y sé el siguiente en publicarse.</span><span class="en">Book a quote and be the next one to launch.</span></p><div class="tags"><span><a href="#contacto" style="text-decoration:none"><span class="es">Empezar</span><span class="en">Start</span></a></span></div></div></div>
 </div>
-<h3 class="sub"><span class="es">Por dentro de la plataforma de inglés</span><span class="en">Inside the English platform</span></h3><div class="tri"><figure class="fig"><img src="img/nica-panel.jpg" alt="Panel del coach en Nica English Club" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><span class="es">Panel del coach con racha y comunidad</span><span class="en">Coach panel with streak and community</span></figcaption></figure><figure class="fig"><img src="img/nica-app.jpg" alt="Selección de niveles en la plataforma" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><span class="es">Salón de clases por niveles A1 a C1</span><span class="en">Classroom by levels A1 to C1</span></figcaption></figure><figure class="fig"><img src="img/nica-podcasts.jpg" alt="Galería de podcasts por nivel" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><span class="es">Galería de podcasts para entrenar el oído</span><span class="en">Podcast gallery to train listening</span></figcaption></figure></div>
+<h3 class="sub"><span class="es">Por dentro de la plataforma de inglés</span><span class="en">Inside the English platform</span></h3><div class="tri"><figure class="fig"><img src="img/nica-login.webp" alt="Pantalla de acceso al portal de Nica English Club" width="1200" height="900" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><span class="es">Acceso seguro al portal, con Google o correo</span><span class="en">Secure portal login, with Google or email</span></figcaption></figure><figure class="fig"><img src="img/nica-panel.webp" alt="Panel del coach en Nica English Club" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><span class="es">Panel del coach con racha y comunidad</span><span class="en">Coach panel with streak and community</span></figcaption></figure><figure class="fig"><img src="img/nica-app.webp" alt="Selección de niveles en la plataforma" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><span class="es">Salón de clases por niveles A1 a C1</span><span class="en">Classroom by levels A1 to C1</span></figcaption></figure><figure class="fig"><img src="img/nica-podcasts.webp" alt="Galería de podcasts por nivel" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><span class="es">Galería de podcasts para entrenar el oído</span><span class="en">Podcast gallery to train listening</span></figcaption></figure></div>
 </div></section>
 
 <section id="plantillas"><div class="wrap">
@@ -576,12 +580,12 @@ Array.prototype.forEach.call(e.target.children,function(c,i){c.style.setProperty
 [".track",".work",".pk"].forEach(function(q){var g=document.querySelector(q);if(!g)return;
 Array.prototype.forEach.call(g.children,function(c){c.classList.add("rv")});io.observe(g)})})();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script>
-(function(){if(!window.gsap||!window.ScrollTrigger||!window.SplitText)return;
+document.addEventListener("DOMContentLoaded",function(){if(!window.gsap||!window.ScrollTrigger||!window.SplitText)return;
 gsap.registerPlugin(ScrollTrigger,SplitText);
 var qk=document.querySelector(".qk");
 ScrollTrigger.create({trigger:".hero",start:"bottom top",endTrigger:"#contacto",end:"top 70%",onToggle:function(t){qk.classList.toggle("on",t.isActive)}});
@@ -600,7 +604,10 @@ gsap.to(".stage",{yPercent:-6,ease:"none",scrollTrigger:{trigger:".hero",start:"
 gsap.from("#antes .fig",{clipPath:"inset(12% 12% 12% 12% round 24px)",scale:.95,ease:"none",scrollTrigger:{trigger:"#antes .fig",start:"top 92%",end:"top 35%",scrub:.6}});
 gsap.set("ol.proc li",{autoAlpha:0,y:30});
 ScrollTrigger.batch("ol.proc li",{start:"top 88%",once:true,onEnter:function(b){gsap.to(b,{autoAlpha:1,y:0,stagger:.12,duration:.7,ease:"power3.out"})}});
-return function(){lenis.destroy()}})})();
+var rv=function(sel,y){var els=gsap.utils.toArray(sel);if(!els.length)return;gsap.set(els,{autoAlpha:0,y:y||28});ScrollTrigger.batch(els,{start:"top 90%",once:true,onEnter:function(b){gsap.to(b,{autoAlpha:1,y:0,stagger:.1,duration:.7,ease:"power3.out",overwrite:true,clearProps:"transform,opacity,visibility"})}})};
+rv("section:not(.hero) h2, section:not(.hero) .lead");rv(".mkc");rv(".proj");rv(".tri .fig");rv(".pk > *");rv(".faq details",16);rv("#contacto .contact");
+window.addEventListener("load",function(){ScrollTrigger.refresh()});
+return function(){lenis.destroy()}})});
 </script>
 </body>
 </html>
