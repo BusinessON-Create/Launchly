@@ -712,7 +712,7 @@ pv.onclick=function(){t.scrollBy({left:-step()})};nx.onclick=function(){t.scroll
 t.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd()})();
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});document.querySelectorAll(".tp").forEach(function(x){x.classList.toggle("on",x.dataset.p===b.dataset.t)})}});
 document.querySelectorAll("[data-svc]").forEach(function(a){a.addEventListener("click",function(){var c=document.querySelector('input[name=s][value="'+a.dataset.svc+'"]');if(c)c.checked=true})});
-function sendSheet(q){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},15000);return fetch(SHEET+"?"+q.toString(),{method:"GET",mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
+function sendSheet(q){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},15000);var u=new URLSearchParams();q.forEach(function(v,k){u.append("x_"+k,v)});return fetch(SHEET+"?"+u.toString(),{method:"GET",mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
 var f=document.getElementById("f"),st=document.getElementById("st");
 f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);if(d.get("website"))return;
 var es=h.lang==="es",sv=d.getAll("s");
