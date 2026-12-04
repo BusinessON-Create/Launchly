@@ -121,6 +121,13 @@ h1{font-size:clamp(40px,6.4vw,72px);font-weight:800;color:#fff}
 .f3{top:46%;left:-16px;right:auto;bottom:auto}
 @media(max-width:900px){.ph2{width:128px;height:256px}.f1{right:120px}}
 @media(max-width:520px){.f3{display:none}.f1{right:100px}.lap{width:94%}}
+/* hero image */
+.stage::before{display:none}
+.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 50%;-webkit-mask-image:radial-gradient(closest-side at 62% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 62% 52%,#000 62%,transparent 100%)}
+.stage .f1{top:10%;left:0;right:auto}
+.stage .f2{bottom:9%;left:6%;right:auto}
+@media(max-width:900px){.stage .f1{left:0;right:auto}}
+@media(max-width:520px){.stage .f1{top:4%}.stage .f2{bottom:4%}}
 /* templates */
 .bw .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#EEF0F8;border-bottom:1px solid #E2E5F2}
 .bw .bar b{width:10px;height:10px;border-radius:50%;background:#CDD2E6}
@@ -291,15 +298,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div class="proof"><span class="es">En línea hoy:</span><span class="en">Live today:</span> <a href="https://nicaenglishclub.com" target="_blank" rel="noopener">Nica English Club</a> · <a href="https://shopencargo.com" target="_blank" rel="noopener">Shop Encargo</a><br>Nicaragua · United States · España</div>
 </div>
 <div class="stage" aria-hidden="true">
-<div class="lap"><div class="bz"><div class="scr">
-<div class="tb"><b></b><b></b><b></b><span>tunegocio.com</span></div>
-<div class="art"><strong><span class="es">Reserva tu mesa</span><span class="en">Book your table</span></strong><i><span class="es">Reservar</span><span class="en">Book now</span></i></div>
-<div class="tiles"><u></u><u></u><u></u></div>
-<img src="img/shopencargo.jpg" alt="" onerror="this.remove()"></div></div><div class="base"></div></div>
-<div class="ph2"><div class="phh"><span class="es">Tienda</span><span class="en">Store</span></div><div class="chat"><p class="me"><span class="es">Quiero 2 camisetas y 1 gorra</span><span class="en">I want 2 shirts and 1 cap</span></p><p class="yo"><span class="es">¡Listo! Confirmo en minutos</span><span class="en">Done! Confirming shortly</span></p><p class="me"><span class="es">Gracias</span><span class="en">Thanks</span></p></div></div>
+<img class="heroimg" src="img/hero.webp" alt="" width="1100" height="1100" fetchpriority="high" decoding="async">
 <div class="fl f1"><em style="background:#25D366"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.2z"/></svg></em><div><span class="es">Nuevo pedido</span><span class="en">New order</span><small><span class="es">Directo a tu WhatsApp</span><span class="en">Straight to your WhatsApp</span></small></div></div>
 <div class="fl f2"><em style="background:var(--mint)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></em><div><span class="es">Reserva confirmada</span><span class="en">Booking confirmed</span><small><span class="es">Sábado, 7:00 pm</span><span class="en">Saturday, 7:00 pm</span></small></div></div>
-<div class="fl f3"><em class="gg2">G</em><div>&#9733; 4.9 · Google<small><span class="es">Abierto ahora</span><span class="en">Open now</span></small></div></div>
+
 </div>
 </div>
 <div class="trust">
