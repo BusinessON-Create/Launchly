@@ -815,7 +815,7 @@ trk.addEventListener("dragstart",function(e){e.preventDefault()});
 /* teclado y trackpad horizontal */
 trk.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();move(1)}else if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}});
 var wl=0;vp.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>4){e.preventDefault();var n=Date.now();if(n-wl>450){wl=n;move(e.deltaX>0?1:-1)}}},{passive:false});
-trk.addEventListener("focusin",function(e){foc=true;var c=e.target.closest&&e.target.closest(".sc2");if(c){var i=all.indexOf(c),k=((i%N)+N)%N;if(Math.round(p)%N!==k)go(near(k),true)}});
+trk.addEventListener("focusin",function(e){var fv=true;try{fv=e.target.matches(":focus-visible")}catch(x){}foc=fv;if(!fv)return;var c=e.target.closest&&e.target.closest(".sc2");if(c){var i=all.indexOf(c),k=((i%N)+N)%N;if(Math.round(p)%N!==k)go(near(k),true)}});
 trk.addEventListener("focusout",function(){foc=false});
 /* pausa al pasar el cursor, pestaña oculta o sección fuera de pantalla */
 car.addEventListener("mouseenter",function(){hov=true});car.addEventListener("mouseleave",function(){hov=false});
@@ -823,8 +823,13 @@ document.addEventListener("visibilitychange",function(){hid=document.hidden});
 /* cargar todas las fotos antes de que la sección entre en pantalla (evita parpadeos al girar) */
 var imgsDone=false;
 if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){off=!e.isIntersecting;if(e.isIntersecting&&!imgsDone){imgsDone=true;[].forEach.call(trk.querySelectorAll("img"),function(i){i.loading="eager"})}})},{rootMargin:"500px 0px"}).observe(vp)}else{off=false}
-/* autoplay: del más barato al más caro (se mueve hacia la izquierda) */
-setInterval(function(){if(user||hov||foc||hid||off||down||Date.now()-last<2500)return;go(Math.round(p)+1,true)},AUTO);
+/* banner continuo: avanza solo y sin pausas, del más barato al más caro (hacia la izquierda); al pasar el cursor se hace más lento */
+var SPEED=62,kf=1,lastT=0;
+function tick(t){requestAnimationFrame(tick);var dt=Math.min(.05,(t-lastT)/1000)||0;lastT=t;
+if(user||foc||hid||off||down||Date.now()-last<1500)return;
+kf+=((hov?.3:1)-kf)*Math.min(1,dt*4);
+p+=(window.innerWidth<=560?SPEED*.75:SPEED)*kf*dt/step;setX(xFor(p),false);mark(p);if(p>=N*(MID+1))jump(-N)}
+requestAnimationFrame(tick);
 function layout(){measure();go(Math.round(p),false)}
 window.addEventListener("resize",function(){layout()});
 layout();
