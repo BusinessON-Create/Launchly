@@ -30,7 +30,9 @@
 :root{--paper:#F7F8FC;--ink:#0B1030;--blue:#3B3BF5;--mint:#12B76A;--sand:#E8EAF4;--mute:#555B78;--line:#D5D9EA;--card:#fff}
 @media (prefers-color-scheme:dark){:root{--paper:#0B1030;--ink:#F2F4FF;--blue:#7C7CFF;--sand:#151C45;--mute:#A4AACB;--line:#262E63;--card:#121940}}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html:not(.lenis){scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html:not(.lenis){scroll-behavior:auto}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis [data-lenis-prevent]{overscroll-behavior:contain}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.6 'DM Sans',system-ui,sans-serif}
 h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.02em}
@@ -340,6 +342,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .mkc:hover .mkimg{transform:scale(1.05)}
 .mkc{display:flex;flex-direction:column}.mkc .info{flex:1;display:flex;flex-direction:column}.mkcta{display:inline-block;margin-top:auto;padding-top:14px;align-self:flex-start;font-weight:700;font-size:14.5px;color:var(--blue);text-decoration:none}
 .mkcta:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* cotizar fijo + formulario corto */
+.qk{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;box-shadow:0 14px 30px -10px rgba(59,59,245,.7);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .3s,visibility .3s}
+.qk.on{opacity:1;visibility:visible;transform:none}
+.opt{grid-column:1/-1;border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:14px 16px}
+.opt summary{cursor:pointer;font:700 16px 'Bricolage Grotesque',sans-serif}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:600px){.og{grid-template-columns:1fr}}
+.sub{font-size:clamp(22px,3vw,28px);margin-top:56px;max-width:none}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+@media(max-width:860px){.tri{grid-template-columns:1fr}}
+.tri .fig img{aspect-ratio:4/3;object-fit:cover;object-position:top}
 </style>
 </head>
 <body>
@@ -350,6 +364,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <a class="btn sm" href="#contacto"><span class="es">Cotizar</span><span class="en">Get a quote</span></a>
 </nav></div></header>
 
+<a class="btn qk" href="#contacto"><span class="es">Cotizar mi sitio</span><span class="en">Get my quote</span></a>
 <main id="top">
 <section class="hero"><div class="wrap">
 <div class="grid">
@@ -357,7 +372,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <h1><span class="es">Tu negocio, en línea y listo para vender.</span><span class="en">Your business, online and ready to sell.</span></h1>
 <p><span class="es">Diseñamos, publicamos y posicionamos tu sitio web, tu tienda o tu sistema de reservas. Tus clientes te encuentran en Google y te escriben directo a WhatsApp.</span><span class="en">We design, launch and rank your website, store or booking system. Customers find you on Google and message you straight on WhatsApp.</span></p>
 <div class="cta"><a class="btn" href="#contacto"><span class="es">Pide tu cotización</span><span class="en">Get a quote</span></a><a class="btn ghost" href="#trabajos"><span class="es">Ver trabajos reales</span><span class="en">See real work</span></a></div>
-<div class="proof">Nicaragua · United States · España</div>
+<div class="proof"><span class="es">Llena el formulario y te contactamos el mismo día.</span><span class="en">Fill in the form and we will contact you the same day.</span><br>Nicaragua · United States · España</div>
 </div>
 <div class="stage" aria-hidden="true">
 <img class="heroimg" src="img/hero.webp" alt="" width="1100" height="1100" fetchpriority="high" decoding="async">
@@ -414,6 +429,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div class="shot"><span class="es">Tu proyecto aquí</span><span class="en">Your project here</span></div>
 <div class="info"><h3><span class="es">Próximo caso</span><span class="en">Next case</span></h3><p><span class="es">Agenda tu cotización y sé el siguiente en publicarse.</span><span class="en">Book a quote and be the next one to launch.</span></p><div class="tags"><span><a href="#contacto" style="text-decoration:none"><span class="es">Empezar</span><span class="en">Start</span></a></span></div></div></div>
 </div>
+<h3 class="sub"><span class="es">Por dentro de la plataforma de inglés</span><span class="en">Inside the English platform</span></h3><div class="tri"><figure class="fig"><img src="img/nica-panel.jpg" alt="Panel del coach en Nica English Club" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><span class="es">Panel del coach con racha y comunidad</span><span class="en">Coach panel with streak and community</span></figcaption></figure><figure class="fig"><img src="img/nica-app.jpg" alt="Selección de niveles en la plataforma" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><span class="es">Salón de clases por niveles A1 a C1</span><span class="en">Classroom by levels A1 to C1</span></figcaption></figure><figure class="fig"><img src="img/nica-podcasts.jpg" alt="Galería de podcasts por nivel" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><span class="es">Galería de podcasts para entrenar el oído</span><span class="en">Podcast gallery to train listening</span></figcaption></figure></div>
 </div></section>
 
 <section id="plantillas"><div class="wrap">
@@ -483,19 +499,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div class="fs"><span class="es">Tus datos</span><span class="en">Your details</span></div>
 <input name="n" required placeholder="Nombre completo / Full name *" aria-label="Nombre / Name">
 <input name="p" type="tel" required placeholder="WhatsApp (con código de país) *" aria-label="WhatsApp">
-<input name="e" type="email" placeholder="Email" aria-label="Email">
-<input name="b" placeholder="Nombre del negocio / Business name" aria-label="Negocio / Business">
 <select name="c" aria-label="País / Country *"><option value="">País / Country *</option><option>Nicaragua</option><option>United States</option><option>España</option><option>Otro / Other</option></select>
-<input name="ci" placeholder="Ciudad / City" aria-label="Ciudad / City">
-<select name="t" aria-label="Tipo de negocio / Business type"><option value="">Tipo de negocio / Business type</option><option>Restaurante / Restaurant</option><option>Hotel u hostal / Hotel</option><option>Tienda / Shop</option><option>Clínica o consultorio / Clinic</option><option>Academia / School</option><option>Belleza / Beauty</option><option>Servicios profesionales / Professional services</option><option>Inmobiliaria / Real estate</option><option>Turismo / Tourism</option><option>Otro / Other</option></select>
 <div class="fs"><span class="es">¿Qué necesitas? (marca uno o más) *</span><span class="en">What do you need? (select one or more) *</span></div>
 <div class="chk"><label><input type="checkbox" name="s" value="Sitio web"> <span class="es">Sitio web</span><span class="en">Website</span></label><label><input type="checkbox" name="s" value="Landing page"> <span class="es">Landing page</span><span class="en">Landing page</span></label><label><input type="checkbox" name="s" value="Tienda en línea"> <span class="es">Tienda en línea</span><span class="en">Online store</span></label><label><input type="checkbox" name="s" value="Reservaciones"> <span class="es">Reservaciones</span><span class="en">Bookings</span></label><label><input type="checkbox" name="s" value="Google Business"> <span class="es">Google Business</span><span class="en">Google Business</span></label><label><input type="checkbox" name="s" value="SEO"> <span class="es">SEO</span><span class="en">SEO</span></label><label><input type="checkbox" name="s" value="Menú o catálogo QR"> <span class="es">Menú o catálogo QR</span><span class="en">QR menu or catalog</span></label><label><input type="checkbox" name="s" value="Plataforma a la medida"> <span class="es">Plataforma a la medida</span><span class="en">Custom platform</span></label><label><input type="checkbox" name="s" value="Mantenimiento"> <span class="es">Mantenimiento</span><span class="en">Maintenance</span></label></div>
-<div class="fs"><span class="es">Ayúdanos a cotizar mejor (opcional)</span><span class="en">Help us quote better (optional)</span></div>
+<details class="opt"><summary><span class="es">Ayúdanos a cotizar mejor (opcional)</span><span class="en">Help us quote better (optional)</span></summary><div class="og">
+<input name="e" type="email" placeholder="Email" aria-label="Email">
+<input name="b" placeholder="Nombre del negocio / Business name" aria-label="Negocio / Business">
+<input name="ci" placeholder="Ciudad / City" aria-label="Ciudad / City">
+<select name="t" aria-label="Tipo de negocio / Business type"><option value="">Tipo de negocio / Business type</option><option>Restaurante / Restaurant</option><option>Hotel u hostal / Hotel</option><option>Tienda / Shop</option><option>Clínica o consultorio / Clinic</option><option>Academia / School</option><option>Belleza / Beauty</option><option>Servicios profesionales / Professional services</option><option>Inmobiliaria / Real estate</option><option>Turismo / Tourism</option><option>Otro / Other</option></select>
 <input name="w" placeholder="Sitio web o Instagram actual / Current website or Instagram" aria-label="Web o Instagram" style="grid-column:1/-1">
 <select name="d" aria-label="¿Ya tienes dominio? / Do you have a domain?"><option value="">¿Ya tienes dominio? / Do you have a domain?</option><option>Sí / Yes</option><option>No</option><option>No sé / Not sure</option></select>
 <select name="pr" aria-label="Presupuesto aproximado / Approx. budget"><option value="">Presupuesto aproximado / Approx. budget</option><option>Menos de $150 / Under $150</option><option>$150 - $400</option><option>$400 - $900</option><option>Más de $900 / Over $900</option><option>No estoy seguro / Not sure</option></select>
 <select name="tm" aria-label="¿Para cuándo? / Timeline"><option value="">¿Para cuándo? / Timeline</option><option>Lo antes posible / ASAP</option><option>En 1 mes / Within 1 month</option><option>En 2-3 meses / In 2-3 months</option><option>Solo explorando / Just exploring</option></select>
 <select name="f" aria-label="¿Cómo nos conociste? / How did you find us?"><option value="">¿Cómo nos conociste? / How did you find us?</option><option>Instagram</option><option>Facebook</option><option>Google</option><option>Recomendación / Referral</option><option>Otro / Other</option></select>
+</div></details>
 <textarea name="m" placeholder="Cuéntanos tu idea / Tell us your idea"></textarea>
 <label class="consent"><input type="checkbox" name="ok" value="Sí"> <span><span class="es">Acepto que Launchly use mis datos solo para contactarme sobre mi proyecto.</span><span class="en">I agree that Launchly uses my details only to contact me about my project.</span></span></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -558,6 +575,32 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 Array.prototype.forEach.call(e.target.children,function(c,i){c.style.setProperty("--d",Math.min(i,5)*0.09+"s");c.classList.add("in")})})},{threshold:.12});
 [".track",".work",".pk"].forEach(function(q){var g=document.querySelector(q);if(!g)return;
 Array.prototype.forEach.call(g.children,function(c){c.classList.add("rv")});io.observe(g)})})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function(){if(!window.gsap||!window.ScrollTrigger||!window.SplitText)return;
+gsap.registerPlugin(ScrollTrigger,SplitText);
+var qk=document.querySelector(".qk");
+ScrollTrigger.create({trigger:".hero",start:"bottom top",endTrigger:"#contacto",end:"top 70%",onToggle:function(t){qk.classList.toggle("on",t.isActive)}});
+gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",function(){
+var lenis=new Lenis({lerp:.1});
+lenis.on("scroll",ScrollTrigger.update);
+gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var id=a.getAttribute("href"),el=id.length>1&&document.querySelector(id);if(!el)return;e.preventDefault();lenis.scrollTo(el,{offset:-64})})});
+var sp=SplitText.create(".hero h1 span",{type:"words"});
+gsap.timeline({defaults:{ease:"power3.out"}})
+.from(sp.words,{autoAlpha:0,yPercent:60,duration:.8,stagger:.06})
+.from(".heroimg",{autoAlpha:0,duration:1.4},0)
+.from(".hero p,.hero .cta,.hero .proof",{autoAlpha:0,y:18,duration:.6,stagger:.12},"-=.5")
+.from(".trust > div",{autoAlpha:0,y:20,duration:.5,stagger:.08},"-=.3");
+gsap.to(".stage",{yPercent:-6,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+gsap.from("#antes .fig",{clipPath:"inset(12% 12% 12% 12% round 24px)",scale:.95,ease:"none",scrollTrigger:{trigger:"#antes .fig",start:"top 92%",end:"top 35%",scrub:.6}});
+gsap.set("ol.proc li",{autoAlpha:0,y:30});
+ScrollTrigger.batch("ol.proc li",{start:"top 88%",once:true,onEnter:function(b){gsap.to(b,{autoAlpha:1,y:0,stagger:.12,duration:.7,ease:"power3.out"})}});
+return function(){lenis.destroy()}})})();
 </script>
 </body>
 </html>
